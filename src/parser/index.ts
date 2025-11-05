@@ -5,3 +5,4 @@
  */
 
 export { parseYAML } from './yaml-parser';
+export { validateSchema, validateEdges } from './schema-validator';

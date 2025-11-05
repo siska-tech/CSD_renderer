@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [parser, validation]
 depends_on: [task-parser-01-yaml-parser, task-errors-01-error-classes, task-ast-01-type-definitions]
 ---
@@ -94,8 +94,8 @@ function validateEdges(nodes: Record<string, any>, edges: any[]): void {
 - TC-PAR-019: 存在しないノードIDを参照するエッジが検出されること
 
 ## 完了条件
-- [ ] スキーマ検証が実装されている
-- [ ] すべての検証項目が実装されている
-- [ ] セマンティックエラーが適切に検出される
-- [ ] CSDSemanticErrorが適切に送出される
-- [ ] ユニットテストが実装されている
+- [x] スキーマ検証が実装されている
+- [x] すべての検証項目が実装されている
+- [x] セマンティックエラーが適切に検出される
+- [x] CSDSemanticErrorが適切に送出される
+- [x] ユニットテストが実装されている
