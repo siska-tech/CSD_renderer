@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [setup, infrastructure]
 depends_on: []
 ---
@@ -83,8 +83,8 @@ src/
 - 実装仕様書 セクション11（依存関係）
 
 ## 完了条件
-- [ ] package.jsonが作成され、必要な依存関係が定義されている
-- [ ] tsconfig.jsonが適切に設定されている
-- [ ] ビルドツールが設定され、ビルドが成功する
-- [ ] ディレクトリ構造が作成されている
-- [ ] 開発スクリプトが動作する
+- [x] package.jsonが作成され、必要な依存関係が定義されている
+- [x] tsconfig.jsonが適切に設定されている
+- [x] ビルドツールが設定され、ビルドが成功する
+- [x] ディレクトリ構造が作成されている
+- [x] 開発スクリプトが動作する

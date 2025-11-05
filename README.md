@@ -71,6 +71,7 @@ csd-render input.csd --layout-engine dagre -o output.svg
 ## 主な機能
 
 ### パーサー
+
 - YAML 1.2形式のCSDファイル解析
 - ダイアグラムタイプ認識（flowchart, sequence, er, cloud等）
 - ノード・エッジの解析と検証
@@ -79,17 +80,20 @@ csd-render input.csd --layout-engine dagre -o output.svg
 - Markdownラベル解析（FR3.1.8対応）
 
 ### 抽象構文木 (AST)
+
 - レイアウトエンジン非依存な中間表現（FR3.2.3対応）
 - 階層構造（コンテナのネスト）の保持（FR3.2.1対応）
 - ソース位置情報の保持（FR3.2.2対応、デバッグ用）
 - 完全な型定義（Node, Edge, Document, Config, Classes, Style, MarkdownLabel）
 
 ### レイアウトアダプタ
+
 - **ELKアダプタ**: ELKレイアウトエンジンへの変換
 - **Dagreアダプタ**: Dagreレイアウトエンジンへの変換
 - レイアウトオプションの透過的適用
 
 ### レンダラー
+
 - SVG生成（W3C標準準拠）
 - 形状レンダリング（rectangle, cylinder, person, circle, ellipse等）
 - スタイル適用（クラス、インラインスタイル）
@@ -97,11 +101,13 @@ csd-render input.csd --layout-engine dagre -o output.svg
 - PNG変換
 
 ### Public API
+
 - `render(csdString, options?)`: CSD文字列からSVGを生成（未実装）
 - `renderToPNG(csdString, options?)`: CSD文字列からPNGを生成（未実装）
 - `parse(csdString)`: CSD文字列を解析してオブジェクトを返す（実装済み）
 
 ### CLI
+
 - コマンドラインからのレンダリング実行
 - 出力形式の選択（SVG/PNG）
 - レイアウトエンジンの選択
@@ -185,7 +191,15 @@ src/
 
 ## 開発進捗
 
-詳細な進捗は [開発ロードマップ](./docs/devlog/ROADMAP.md) を参照してください。
+### 完了したタスク
+
+- ✅ **プロジェクト初期化** (2025-11-06)
+  - TypeScript 5.0+プロジェクトのセットアップ
+  - package.json、tsconfig.json、ビルド設定の作成
+  - ディレクトリ構造の作成
+  - 開発スクリプトの設定（ビルド、テスト、リンター、フォーマッター）
+
+詳細な進捗は [開発ログ](./docs/devlog/) を参照してください。
 
 ## ライセンス
 
@@ -205,4 +219,3 @@ Copyright (c) 2025 Shion Watanabe
 ---
 
 **注意**: 本ライブラリは開発中です。APIは変更される可能性があります。
-
