@@ -1,0 +1,208 @@
+# CSD (Cấu trúc Sơ đồ Dễ) レンダラー・ライブラリ
+
+CSD形式（YAMLベースの宣言的図表言語）で記述されたテキスト入力を解析し、レイアウトエンジン（ELK、Dagre）と連携して、高品質な図解（SVGまたはPNG形式）を生成するライブラリです。
+
+## 概要
+
+CSDレンダラーは、人間の可読性とLLMの生成容易性を両立させることを目的とした、YAMLベースの宣言的図表言語「CSD (Cấu trúc Sơ đồ Dễ)」を、視覚的な図解（SVG/PNG）に変換するコア・ライブラリです。
+
+### 主な特徴
+
+- 📝 **宣言的記述**: YAML形式で直感的に図を記述
+- 🔄 **複数レイアウトエンジン対応**: ELK、Dagreなどのレイアウトエンジンを選択可能
+- 🎨 **柔軟なスタイリング**: CSSクラスとインラインスタイルによる柔軟なスタイル定義
+- 📊 **多様な出力形式**: SVG（ベクター）およびPNG（ラスター）形式での出力
+- 📱 **Markdownラベル対応**: ノード・エッジのラベルにMarkdown形式を使用可能
+- 🔧 **拡張可能な設計**: アダプタパターンによるレイアウトエンジンの追加が容易
+
+## インストール
+
+```bash
+npm install csd-renderer
+```
+
+または
+
+```bash
+yarn add csd-renderer
+```
+
+## クイックスタート
+
+### 基本的な使用例
+
+```typescript
+import { render } from 'csd-renderer';
+
+const csdString = `
+diagram: flowchart
+nodes:
+  start:
+    label: Start
+    shape: rectangle
+  process:
+    label: Process
+  end:
+    label: End
+edges:
+  - from: start
+    to: process
+  - from: process
+    to: end
+`;
+
+const svg = await render(csdString);
+console.log(svg);
+```
+
+### CLI使用例
+
+```bash
+# SVG形式で出力
+csd-render input.csd -o output.svg
+
+# PNG形式で出力
+csd-render input.csd -t png -o output.png
+
+# レイアウトエンジンを指定
+csd-render input.csd --layout-engine dagre -o output.svg
+```
+
+## 主な機能
+
+### パーサー
+- YAML 1.2形式のCSDファイル解析
+- ダイアグラムタイプ認識（flowchart, sequence, er, cloud等）
+- ノード・エッジの解析と検証
+- Config・Classesブロックの解析（layout_engine, layout_options, 再利用可能なスタイル定義）
+- インラインスタイル解析（FR3.1.7対応）
+- Markdownラベル解析（FR3.1.8対応）
+
+### 抽象構文木 (AST)
+- レイアウトエンジン非依存な中間表現（FR3.2.3対応）
+- 階層構造（コンテナのネスト）の保持（FR3.2.1対応）
+- ソース位置情報の保持（FR3.2.2対応、デバッグ用）
+- 完全な型定義（Node, Edge, Document, Config, Classes, Style, MarkdownLabel）
+
+### レイアウトアダプタ
+- **ELKアダプタ**: ELKレイアウトエンジンへの変換
+- **Dagreアダプタ**: Dagreレイアウトエンジンへの変換
+- レイアウトオプションの透過的適用
+
+### レンダラー
+- SVG生成（W3C標準準拠）
+- 形状レンダリング（rectangle, cylinder, person, circle, ellipse等）
+- スタイル適用（クラス、インラインスタイル）
+- Markdownラベルのレンダリング
+- PNG変換
+
+### Public API
+- `render(csdString, options?)`: CSD文字列からSVGを生成（未実装）
+- `renderToPNG(csdString, options?)`: CSD文字列からPNGを生成（未実装）
+- `parse(csdString)`: CSD文字列を解析してオブジェクトを返す（実装済み）
+
+### CLI
+- コマンドラインからのレンダリング実行
+- 出力形式の選択（SVG/PNG）
+- レイアウトエンジンの選択
+- エラーメッセージの表示
+
+## アーキテクチャ
+
+本ライブラリは、**パイプラインアーキテクチャ**を採用し、以下の4つの主要コンポーネントから構成されます。
+
+```
+┌─────────┐     ┌─────┐     ┌─────────────┐     ┌──────────┐
+│  Parser │ --> │ AST │ --> │   Layout    │ --> │ Renderer │
+│         │     │     │     │   Adapter   │     │          │
+└─────────┘     └─────┘     └─────────────┘     └──────────┘
+   CSD(YAML)    中間表現      レイアウト計算         SVG/PNG
+```
+
+### コンポーネント
+
+1. **パーサー (Parser)**: YAML形式のCSDファイルを解析し、ASTを生成
+2. **AST (Abstract Syntax Tree)**: CSDドキュメントの構造的・意味的表現
+3. **レイアウトアダプタ (Layout Adapter)**: ASTをレイアウトエンジンの入力形式に変換し、レイアウト計算を実行
+4. **レンダラー (Renderer)**: レイアウト済みグラフデータからSVG/PNGを生成
+
+## ドキュメント
+
+詳細なドキュメントは [`docs/`](./docs/) ディレクトリを参照してください。
+
+- [要件定義書](./docs/requirements.md) - 機能要件・非機能要件の定義
+- [実装仕様書](./docs/implementation.md) - 実装の技術的詳細
+- [テスト仕様書](./docs/test-specification.md) - テスト戦略とテストケース
+- [開発ログ](./docs/devlog/README.md) - 開発タスク一覧
+
+## 技術スタック
+
+- **実行環境**: Node.js 18+ / ブラウザ (WebAssembly対応予定)
+- **開発言語**: TypeScript 5.0+
+- **主要依存関係**:
+  - `js-yaml`: YAML 1.2パーサー
+  - `elkjs`: ELKレイアウトエンジン
+  - `dagre`: Dagreレイアウトエンジン
+  - `sharp` (オプション): PNG変換
+
+## 開発
+
+### 開発環境のセットアップ
+
+```bash
+# リポジトリのクローン
+git clone <repository-url>
+cd CSD_renderer
+
+# 依存関係のインストール
+npm install
+
+# 開発モードで実行
+npm run dev
+
+# テスト実行
+npm test
+
+# ビルド
+npm run build
+```
+
+### プロジェクト構造
+
+```
+src/
+├── parser/          # パーサーモジュール
+├── ast/            # ASTデータ構造
+├── layout/          # レイアウトアダプタ
+├── renderer/        # レンダラー
+├── errors/          # エラークラス
+├── utils/           # ユーティリティ
+├── api/             # Public API
+└── index.ts         # エントリーポイント
+```
+
+詳細は [実装仕様書](./docs/implementation.md) を参照してください。
+
+## 開発進捗
+
+詳細な進捗は [開発ロードマップ](./docs/devlog/ROADMAP.md) を参照してください。
+
+## ライセンス
+
+MIT License
+
+Copyright (c) 2025 Shion Watanabe
+
+## 貢献
+
+貢献を歓迎します！プルリクエストを送信する前に、[開発ログ](./docs/devlog/README.md) を確認して、現在の開発状況を把握してください。
+
+## 関連リンク
+
+- プロジェクトリポジトリ: https://github.com/siska-tech/CSD_renderer
+- イシュー: https://github.com/siska-tech/CSD_renderer/issues
+
+---
+
+**注意**: 本ライブラリは開発中です。APIは変更される可能性があります。
+
