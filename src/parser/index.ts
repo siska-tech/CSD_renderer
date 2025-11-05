@@ -7,3 +7,4 @@
 export { parseYAML } from './yaml-parser';
 export { validateSchema, validateEdges } from './schema-validator';
 export { parseNodes } from './node-parser';
+export { parseEdges } from './edge-parser';

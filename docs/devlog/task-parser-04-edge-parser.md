@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [parser, edges]
 depends_on: [task-parser-01-yaml-parser, task-parser-02-schema-validator, task-parser-03-node-parser, task-ast-01-type-definitions, task-errors-01-error-classes]
 ---
@@ -89,8 +89,8 @@ function parseEdge(data: any): Edge {
 - TC-PAR-021: 自己ループエッジが許容されること
 
 ## 完了条件
-- [ ] エッジ解析が実装されている
-- [ ] 必須プロパティの検証が実装されている
-- [ ] オプショナルプロパティの解析が実装されている
-- [ ] Markdownラベルの処理が実装されている
-- [ ] ユニットテストが実装されている
+- [x] エッジ解析が実装されている
+- [x] 必須プロパティの検証が実装されている
+- [x] オプショナルプロパティの解析が実装されている
+- [x] Markdownラベルの処理が実装されている
+- [x] ユニットテストが実装されている
