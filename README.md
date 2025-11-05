@@ -199,6 +199,11 @@ src/
   - ディレクトリ構造の作成
   - 開発スクリプトの設定（ビルド、テスト、リンター、フォーマッター）
 
+- ✅ **AST型定義** (2025-11-06)
+  - AST基本型定義（Node, Edge, Document, Config, Classes, Style, MarkdownLabel, SourcePosition）
+  - レイアウト済みグラフ型定義（LayoutedNode, LayoutedEdge, LayoutedGraph）
+  - 型定義のエクスポート設定
+
 詳細な進捗は [開発ログ](./docs/devlog/) を参照してください。
 
 ## ライセンス

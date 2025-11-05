@@ -4,7 +4,16 @@
  * CSDドキュメントの構造的・意味的表現を定義します。
  */
 
-// TODO: 実装後にエクスポートを追加
-
-// モジュールとして認識されるための空エクスポート
-export {};
+export type {
+  SourcePosition,
+  Style,
+  MarkdownLabel,
+  Node,
+  Edge,
+  Config,
+  Classes,
+  Document,
+  LayoutedNode,
+  LayoutedEdge,
+  LayoutedGraph,
+} from './types';

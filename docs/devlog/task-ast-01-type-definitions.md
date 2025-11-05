@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [ast, types]
 depends_on: [task-setup-01-project-initialization]
 ---
@@ -143,8 +143,8 @@ interface LayoutedGraph {
 - 実装仕様書 セクション3.2（レイアウト済みグラフ）
 
 ## 完了条件
-- [ ] すべてのAST型定義が実装されている
-- [ ] レイアウト済みグラフ型定義が実装されている
-- [ ] 型定義が適切にエクスポートされている
-- [ ] TypeScriptの型チェックが通る
-- [ ] 型定義ファイル（.d.ts）が生成される
+- [x] すべてのAST型定義が実装されている
+- [x] レイアウト済みグラフ型定義が実装されている
+- [x] 型定義が適切にエクスポートされている
+- [x] TypeScriptの型チェックが通る
+- [x] 型定義ファイル（.d.ts）が生成される
