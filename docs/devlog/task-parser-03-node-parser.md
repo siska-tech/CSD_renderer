@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [parser, nodes]
 depends_on: [task-parser-01-yaml-parser, task-parser-02-schema-validator, task-ast-01-type-definitions, task-errors-01-error-classes]
 ---
@@ -113,9 +113,9 @@ function parseNestedNodes(nodesMap: Record<string, any>): Node[] {
 - TC-PAR-034: Markdownコンテンツが正しく保持されること
 
 ## 完了条件
-- [ ] ノード解析が実装されている
-- [ ] 必須プロパティの検証が実装されている
-- [ ] オプショナルプロパティの解析が実装されている
-- [ ] ネストノードの再帰的解析が実装されている
-- [ ] Markdownラベルの認識が実装されている
-- [ ] ユニットテストが実装されている
+- [x] ノード解析が実装されている
+- [x] 必須プロパティの検証が実装されている
+- [x] オプショナルプロパティの解析が実装されている
+- [x] ネストノードの再帰的解析が実装されている
+- [x] Markdownラベルの認識が実装されている
+- [x] ユニットテストが実装されている
