@@ -204,6 +204,12 @@ src/
   - レイアウト済みグラフ型定義（LayoutedNode, LayoutedEdge, LayoutedGraph）
   - 型定義のエクスポート設定
 
+- ✅ **エラークラス実装** (2025-11-06)
+  - ベースエラークラス（CSDError）の実装
+  - 各エラークラス（CSDParseError, CSDSemanticError, CSDLayoutError, CSDRenderError）の実装
+  - 位置情報を含むエラーメッセージ形式の統一
+  - エラークラスのユニットテスト
+
 詳細な進捗は [開発ログ](./docs/devlog/) を参照してください。
 
 ## ライセンス

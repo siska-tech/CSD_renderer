@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [errors, error-handling]
 depends_on: [task-setup-01-project-initialization, task-ast-01-type-definitions]
 ---
@@ -95,8 +95,8 @@ Error: [ErrorType] [message]
 - テスト仕様書 セクション5.2（エラーハンドリングテスト）
 
 ## 完了条件
-- [ ] ベースエラークラス（CSDError）が実装されている
-- [ ] すべてのエラークラス（CSDParseError, CSDSemanticError, CSDLayoutError, CSDRenderError）が実装されている
-- [ ] 位置情報が適切に保持される
-- [ ] エラークラスが適切にエクスポートされている
-- [ ] エラーメッセージ形式が統一されている
+- [x] ベースエラークラス（CSDError）が実装されている
+- [x] すべてのエラークラス（CSDParseError, CSDSemanticError, CSDLayoutError, CSDRenderError）が実装されている
+- [x] 位置情報が適切に保持される
+- [x] エラークラスが適切にエクスポートされている
+- [x] エラーメッセージ形式が統一されている

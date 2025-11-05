@@ -4,7 +4,10 @@
  * ライブラリ内で使用するカスタムエラークラスを定義します。
  */
 
-// TODO: 実装後にエクスポートを追加
-
-// モジュールとして認識されるための空エクスポート
-export {};
+export {
+  CSDError,
+  CSDParseError,
+  CSDSemanticError,
+  CSDLayoutError,
+  CSDRenderError,
+} from './csd-errors';
