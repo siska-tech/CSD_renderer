@@ -4,7 +4,4 @@
  * YAML形式のCSDファイルを解析し、ASTを生成します。
  */
 
-// TODO: 実装後にエクスポートを追加
-
-// モジュールとして認識されるための空エクスポート
-export {};
+export { parseYAML } from './yaml-parser';

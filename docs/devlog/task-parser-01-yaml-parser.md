@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [parser, yaml]
 depends_on: [task-setup-01-project-initialization, task-errors-01-error-classes]
 ---
@@ -65,8 +65,8 @@ function parseYAML(csdString: string): any {
 - TC-PAR-005: コメントが正しく無視されること
 
 ## 完了条件
-- [ ] YAMLパーサーが実装されている
-- [ ] YAML構文エラーが適切に処理される
-- [ ] 位置情報が正しく抽出される
-- [ ] CSDParseErrorが適切に送出される
-- [ ] ユニットテストが実装されている
+- [x] YAMLパーサーが実装されている
+- [x] YAML構文エラーが適切に処理される
+- [x] 位置情報が正しく抽出される
+- [x] CSDParseErrorが適切に送出される
+- [x] ユニットテストが実装されている
