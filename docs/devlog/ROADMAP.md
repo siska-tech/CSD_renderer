@@ -159,7 +159,7 @@
 - **ファイル**: `task-renderer-02-shape-renderer.md`
 
 #### Renderer-03: スタイル適用実装
-- **ステータス**: `todo`
+- **ステータス**: `completed` ✅
 - **優先度**: `high`
 - **タグ**: `renderer`, `style`
 - **依存**: `task-renderer-01-svg-renderer`, `task-ast-01-type-definitions`
@@ -230,7 +230,7 @@ Setup-01 (完了)
 ### Step 5: レンダラー実装
 1. ✅ Renderer-01: SVGレンダラー実装
 2. ✅ Renderer-02: 形状レンダラー実装（Renderer-03, Renderer-04と並行可能）
-3. Renderer-03: スタイル適用実装（Renderer-02, Renderer-04と並行可能）
+3. ✅ Renderer-03: スタイル適用実装（Renderer-02, Renderer-04と並行可能）
 4. Renderer-04: ラベルレンダラー実装（Renderer-02, Renderer-03と並行可能）
 
 ---

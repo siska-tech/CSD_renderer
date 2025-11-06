@@ -302,6 +302,15 @@ src/
   - SVGレンダラーへの統合
   - 形状レンダラーのユニットテスト（TC-REN-013, TC-REN-014, TC-REN-015, TC-REN-016, TC-REN-017, TC-REN-018）
 
+- ✅ **スタイル適用実装** (2025-11-07)
+  - CSDの`classes`で定義されたクラススタイルと、ノード/エッジのインライン`style`ブロックをSVG要素に適用する機能の実装
+  - クラス属性の適用（`applyClassAttribute`関数）
+  - インラインスタイル属性の適用（`applyStyleAttribute`関数）
+  - スタイルのマージ機能（`mergeStyles`関数、優先順位: インライン > クラス > デフォルト）
+  - キャメルケースからケバブケースへの変換（`camelToKebab`関数）
+  - SVGレンダラーへの統合（`renderSVG`関数に`classes`パラメータを追加）
+  - スタイル適用機能のユニットテスト（TC-REN-006, TC-REN-007, TC-REN-008, TC-REN-010, TC-REN-011, TC-REN-012）
+
 詳細な進捗は [開発ログ](./docs/devlog/) を参照してください。
 
 ## ライセンス

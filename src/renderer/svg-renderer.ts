@@ -4,16 +4,18 @@
  * レイアウト済みグラフデータからW3C標準に準拠したSVG文字列を生成します。
  */
 
-import { LayoutedGraph, LayoutedNode, LayoutedEdge } from '../ast/types';
+import { LayoutedGraph, LayoutedNode, LayoutedEdge, Classes } from '../ast/types';
 import { ShapeRendererFactory } from './shape-renderer';
+import { applyClassAttribute, mergeStyles } from './style-applier';
 
 /**
  * レイアウト済みグラフからSVG文字列を生成する
  *
  * @param graph - レイアウト済みグラフデータ
+ * @param classes - クラス定義（オプション）
  * @returns W3C標準に準拠したSVG文字列
  */
-export function renderSVG(graph: LayoutedGraph): string {
+export function renderSVG(graph: LayoutedGraph, classes?: Classes): string {
   const svgParts: string[] = [];
 
   // SVG開始タグ
@@ -36,14 +38,14 @@ export function renderSVG(graph: LayoutedGraph): string {
 
   svgParts.push('<g class="edges">');
   for (const edge of graph.edges) {
-    svgParts.push(renderEdge(edge, nodeMap));
+    svgParts.push(renderEdge(edge, nodeMap, classes));
   }
   svgParts.push('</g>');
 
   // ノードのレンダリング
   svgParts.push('<g class="nodes">');
   for (const node of graph.nodes) {
-    svgParts.push(renderNode(node));
+    svgParts.push(renderNode(node, classes));
   }
   svgParts.push('</g>');
 
@@ -57,9 +59,10 @@ export function renderSVG(graph: LayoutedGraph): string {
  * レイアウト済みノードをSVG要素としてレンダリングする
  *
  * @param layoutedNode - レイアウト済みノード
+ * @param classes - クラス定義（オプション）
  * @returns SVG要素文字列
  */
-function renderNode(layoutedNode: LayoutedNode): string {
+function renderNode(layoutedNode: LayoutedNode, classes?: Classes): string {
   const { node } = layoutedNode;
   const { x, y, width, height } = layoutedNode;
 
@@ -67,17 +70,17 @@ function renderNode(layoutedNode: LayoutedNode): string {
   const shapeRenderer = ShapeRendererFactory.create(node.shape);
   const shapeElement = shapeRenderer.render(layoutedNode);
 
-  // クラス属性の構築
-  const classAttr = buildClassAttribute(node.class);
+  // クラス属性の適用
+  const classAttr = applyClassAttribute(node);
 
-  // スタイル属性の構築
-  const styleAttr = buildStyleAttribute(node.style);
+  // スタイル属性の適用（優先順位: インライン > クラス > デフォルト）
+  const styleAttr = mergeStyles(node, classes);
 
   // グループ要素でラップ（ラベルを追加するため）
   const parts: string[] = [];
-  parts.push(
-    `<g class="node${classAttr ? ' ' + classAttr : ''}"${styleAttr ? ' style="' + styleAttr + '"' : ''}>`
-  );
+  const classAttrStr = classAttr ? ` class="node ${classAttr}"` : ' class="node"';
+  const styleAttrStr = styleAttr ? ` style="${styleAttr}"` : '';
+  parts.push(`<g${classAttrStr}${styleAttrStr}>`);
   parts.push(shapeElement);
 
   // ラベルのレンダリング（詳細は後続タスクで実装）
@@ -100,9 +103,14 @@ function renderNode(layoutedNode: LayoutedNode): string {
  *
  * @param layoutedEdge - レイアウト済みエッジ
  * @param nodeMap - ノードIDからレイアウト済みノードへのマップ
+ * @param classes - クラス定義（オプション）
  * @returns SVG要素文字列
  */
-function renderEdge(layoutedEdge: LayoutedEdge, nodeMap: Map<string, LayoutedNode>): string {
+function renderEdge(
+  layoutedEdge: LayoutedEdge,
+  nodeMap: Map<string, LayoutedNode>,
+  classes?: Classes
+): string {
   const { edge, points } = layoutedEdge;
 
   // パスデータの構築
@@ -137,17 +145,17 @@ function renderEdge(layoutedEdge: LayoutedEdge, nodeMap: Map<string, LayoutedNod
     }
   }
 
-  // クラス属性の構築
-  const classAttr = buildClassAttribute(edge.class);
+  // クラス属性の適用
+  const classAttr = applyClassAttribute(edge);
 
-  // スタイル属性の構築
-  const styleAttr = buildStyleAttribute(edge.style);
+  // スタイル属性の適用（優先順位: インライン > クラス > デフォルト）
+  const styleAttr = mergeStyles(edge, classes);
 
   const parts: string[] = [];
   if (pathData) {
-    parts.push(
-      `<path d="${pathData}" class="edge${classAttr ? ' ' + classAttr : ''}"${styleAttr ? ' style="' + styleAttr + '"' : ''} />`
-    );
+    const classAttrStr = classAttr ? ` class="edge ${classAttr}"` : ' class="edge"';
+    const styleAttrStr = styleAttr ? ` style="${styleAttr}"` : '';
+    parts.push(`<path d="${pathData}"${classAttrStr}${styleAttrStr} />`);
   }
 
   // ラベルのレンダリング（詳細は後続タスクで実装）
@@ -162,49 +170,6 @@ function renderEdge(layoutedEdge: LayoutedEdge, nodeMap: Map<string, LayoutedNod
   }
 
   return parts.join('\n');
-}
-
-/**
- * クラス属性文字列を構築する
- *
- * @param classes - クラス名（文字列または文字列配列）
- * @returns クラス属性値（空文字列の場合は空文字列を返す）
- */
-function buildClassAttribute(classes?: string | string[]): string {
-  if (!classes) {
-    return '';
-  }
-
-  if (typeof classes === 'string') {
-    return classes;
-  }
-
-  if (Array.isArray(classes)) {
-    return classes.join(' ');
-  }
-
-  return '';
-}
-
-/**
- * スタイル属性文字列を構築する
- *
- * @param style - スタイルオブジェクト
- * @returns スタイル属性値（空文字列の場合は空文字列を返す）
- */
-function buildStyleAttribute(style?: Record<string, string | number>): string {
-  if (!style || Object.keys(style).length === 0) {
-    return '';
-  }
-
-  const styleParts: string[] = [];
-  for (const [key, value] of Object.entries(style)) {
-    // CSSプロパティ名をケバブケースに変換（camelCase -> kebab-case）
-    const cssKey = key.replace(/([A-Z])/g, '-$1').toLowerCase();
-    styleParts.push(`${cssKey}: ${value}`);
-  }
-
-  return styleParts.join('; ');
 }
 
 /**

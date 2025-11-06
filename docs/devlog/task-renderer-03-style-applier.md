@@ -1,8 +1,8 @@
-<｜tool▁sep｜>status: todo
+<｜tool▁sep｜>status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-07
+end_date: 2025-11-07
 tags: [renderer, style]
 depends_on: [task-renderer-01-svg-renderer, task-ast-01-type-definitions]
 ---
@@ -122,9 +122,9 @@ export function applyStyleAttribute(element: Node | Edge): string | undefined {
 - TC-REN-012: インラインスタイルがクラススタイルより優先されること
 
 ## 完了条件
-- [ ] スタイル適用機能が実装されている
-- [ ] クラス属性の適用が実装されている
-- [ ] インラインスタイル属性の適用が実装されている
-- [ ] 優先順位が正しく実装されている
-- [ ] SVGレンダラーに統合されている
-- [ ] ユニットテストが実装されている
+- [x] スタイル適用機能が実装されている
+- [x] クラス属性の適用が実装されている
+- [x] インラインスタイル属性の適用が実装されている
+- [x] 優先順位が正しく実装されている
+- [x] SVGレンダラーに統合されている
+- [x] ユニットテストが実装されている

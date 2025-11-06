@@ -4,7 +4,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { renderSVG } from './svg-renderer';
-import { LayoutedGraph, LayoutedNode, LayoutedEdge, Node, Edge } from '../ast/types';
+import { LayoutedGraph, LayoutedNode, LayoutedEdge, Node, Edge, Classes } from '../ast/types';
 
 describe('renderSVG', () => {
   // TC-REN-001: レイアウト済みグラフからSVG文字列が生成されること
@@ -481,5 +481,242 @@ describe('renderSVG', () => {
     expect(svg).toContain('height="0"');
     expect(svg).toContain('<g class="nodes">');
     expect(svg).toContain('<g class="edges">');
+  });
+
+  // TC-REN-007: エッジに適用されたクラス名がSVGの`class`属性に反映されること
+  it('should apply class name to edge', () => {
+    const graph: LayoutedGraph = {
+      nodes: [
+        {
+          id: 'node1',
+          x: 10,
+          y: 20,
+          width: 100,
+          height: 50,
+          node: {
+            id: 'node1',
+            label: 'Node 1',
+          },
+        },
+        {
+          id: 'node2',
+          x: 150,
+          y: 20,
+          width: 100,
+          height: 50,
+          node: {
+            id: 'node2',
+            label: 'Node 2',
+          },
+        },
+      ],
+      edges: [
+        {
+          from: 'node1',
+          to: 'node2',
+          edge: {
+            from: 'node1',
+            to: 'node2',
+            class: 'edge-class',
+          },
+        },
+      ],
+      width: 300,
+      height: 100,
+    };
+
+    const svg = renderSVG(graph);
+
+    expect(svg).toContain('class="edge edge-class"');
+  });
+
+  // TC-REN-011: エッジの`style`ブロックがSVGの`style`属性に反映されること
+  it('should apply inline style to edge', () => {
+    const graph: LayoutedGraph = {
+      nodes: [
+        {
+          id: 'node1',
+          x: 10,
+          y: 20,
+          width: 100,
+          height: 50,
+          node: {
+            id: 'node1',
+            label: 'Node 1',
+          },
+        },
+        {
+          id: 'node2',
+          x: 150,
+          y: 20,
+          width: 100,
+          height: 50,
+          node: {
+            id: 'node2',
+            label: 'Node 2',
+          },
+        },
+      ],
+      edges: [
+        {
+          from: 'node1',
+          to: 'node2',
+          edge: {
+            from: 'node1',
+            to: 'node2',
+            style: {
+              stroke: 'green',
+              strokeWidth: 3,
+            },
+          },
+        },
+      ],
+      width: 300,
+      height: 100,
+    };
+
+    const svg = renderSVG(graph);
+
+    expect(svg).toContain('style="');
+    expect(svg).toContain('stroke: green');
+    expect(svg).toContain('stroke-width: 3');
+  });
+
+  // TC-REN-012: インラインスタイルがクラススタイルより優先されること
+  it('should prioritize inline style over class style', () => {
+    const classes: Classes = {
+      'my-class': {
+        fill: 'blue',
+        stroke: 'black',
+        strokeWidth: 2,
+      },
+    };
+
+    const graph: LayoutedGraph = {
+      nodes: [
+        {
+          id: 'node1',
+          x: 10,
+          y: 20,
+          width: 100,
+          height: 50,
+          node: {
+            id: 'node1',
+            label: 'Node 1',
+            class: 'my-class',
+            style: {
+              fill: 'red', // インラインスタイルが優先される
+            },
+          },
+        },
+      ],
+      edges: [],
+      width: 200,
+      height: 100,
+    };
+
+    const svg = renderSVG(graph, classes);
+
+    // インラインスタイルが優先されるため、fillはredになる
+    expect(svg).toContain('fill: red');
+    // クラススタイルのstrokeとstrokeWidthは適用される
+    expect(svg).toContain('stroke: black');
+    expect(svg).toContain('stroke-width: 2');
+  });
+
+  // クラススタイルの適用テスト
+  it('should apply class styles when classes are provided', () => {
+    const classes: Classes = {
+      highlight: {
+        fill: 'yellow',
+        stroke: 'orange',
+        strokeWidth: 3,
+      },
+    };
+
+    const graph: LayoutedGraph = {
+      nodes: [
+        {
+          id: 'node1',
+          x: 10,
+          y: 20,
+          width: 100,
+          height: 50,
+          node: {
+            id: 'node1',
+            label: 'Node 1',
+            class: 'highlight',
+          },
+        },
+      ],
+      edges: [],
+      width: 200,
+      height: 100,
+    };
+
+    const svg = renderSVG(graph, classes);
+
+    expect(svg).toContain('class="node highlight"');
+    expect(svg).toContain('fill: yellow');
+    expect(svg).toContain('stroke: orange');
+    expect(svg).toContain('stroke-width: 3');
+  });
+
+  // エッジにクラススタイルを適用するテスト
+  it('should apply class styles to edges', () => {
+    const classes: Classes = {
+      'dashed-edge': {
+        stroke: 'gray',
+        strokeWidth: 2,
+        strokeDasharray: '5,5',
+      },
+    };
+
+    const graph: LayoutedGraph = {
+      nodes: [
+        {
+          id: 'node1',
+          x: 10,
+          y: 20,
+          width: 100,
+          height: 50,
+          node: {
+            id: 'node1',
+            label: 'Node 1',
+          },
+        },
+        {
+          id: 'node2',
+          x: 150,
+          y: 20,
+          width: 100,
+          height: 50,
+          node: {
+            id: 'node2',
+            label: 'Node 2',
+          },
+        },
+      ],
+      edges: [
+        {
+          from: 'node1',
+          to: 'node2',
+          edge: {
+            from: 'node1',
+            to: 'node2',
+            class: 'dashed-edge',
+          },
+        },
+      ],
+      width: 300,
+      height: 100,
+    };
+
+    const svg = renderSVG(graph, classes);
+
+    expect(svg).toContain('class="edge dashed-edge"');
+    expect(svg).toContain('stroke: gray');
+    expect(svg).toContain('stroke-width: 2');
+    expect(svg).toContain('stroke-dasharray: 5,5');
   });
 });

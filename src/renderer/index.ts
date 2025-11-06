@@ -14,3 +14,10 @@ export {
   PersonRenderer,
   ShapeRendererFactory,
 } from './shape-renderer';
+export {
+  applyStyles,
+  mergeStyles,
+  applyClassAttribute,
+  applyStyleAttribute,
+  type StyleApplicationResult,
+} from './style-applier';
