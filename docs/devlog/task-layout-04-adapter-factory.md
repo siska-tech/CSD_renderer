@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: medium
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [layout, factory]
 depends_on: [task-layout-02-elk-adapter, task-layout-03-dagre-adapter]
 ---

@@ -7,3 +7,4 @@
 export type { ILayoutAdapter } from './adapter-interface';
 export { ElkAdapter } from './elk-adapter';
 export { DagreAdapter } from './dagre-adapter';
+export { AdapterFactory } from './adapter-factory';
