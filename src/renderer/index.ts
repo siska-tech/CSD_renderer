@@ -5,3 +5,12 @@
  */
 
 export { renderSVG } from './svg-renderer';
+export {
+  ShapeRenderer,
+  RectangleRenderer,
+  CircleRenderer,
+  EllipseRenderer,
+  CylinderRenderer,
+  PersonRenderer,
+  ShapeRendererFactory,
+} from './shape-renderer';

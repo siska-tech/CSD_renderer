@@ -5,6 +5,7 @@
  */
 
 import { LayoutedGraph, LayoutedNode, LayoutedEdge } from '../ast/types';
+import { ShapeRendererFactory } from './shape-renderer';
 
 /**
  * レイアウト済みグラフからSVG文字列を生成する
@@ -62,32 +63,9 @@ function renderNode(layoutedNode: LayoutedNode): string {
   const { node } = layoutedNode;
   const { x, y, width, height } = layoutedNode;
 
-  // ノードの形状をレンダリング（デフォルトは矩形）
-  // 詳細な形状レンダリングは後続タスク（shape-renderer.ts）で実装
-  const shape = node.shape || 'rectangle';
-  let shapeElement = '';
-
-  switch (shape) {
-    case 'rectangle':
-      shapeElement = `<rect x="${x}" y="${y}" width="${width}" height="${height}" />`;
-      break;
-    case 'circle':
-      const radius = Math.min(width, height) / 2;
-      const cx = x + width / 2;
-      const cy = y + height / 2;
-      shapeElement = `<circle cx="${cx}" cy="${cy}" r="${radius}" />`;
-      break;
-    case 'ellipse':
-      const rx = width / 2;
-      const ry = height / 2;
-      const ecx = x + width / 2;
-      const ecy = y + height / 2;
-      shapeElement = `<ellipse cx="${ecx}" cy="${ecy}" rx="${rx}" ry="${ry}" />`;
-      break;
-    default:
-      // デフォルトは矩形
-      shapeElement = `<rect x="${x}" y="${y}" width="${width}" height="${height}" />`;
-  }
+  // ノードの形状をレンダリング
+  const shapeRenderer = ShapeRendererFactory.create(node.shape);
+  const shapeElement = shapeRenderer.render(layoutedNode);
 
   // クラス属性の構築
   const classAttr = buildClassAttribute(node.class);

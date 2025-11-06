@@ -11,10 +11,10 @@
 | エラーハンドリング | 1        | 1     | 0      | 0      |
 | パーサー           | 6        | 5     | 0      | 1      |
 | レイアウト         | 4        | 3     | 0      | 1      |
-| レンダラー         | 4        | 0     | 0      | 4      |
-| **合計**           | **17**   | **11** | **0**  | **6** |
+| レンダラー         | 4        | 2     | 0      | 2      |
+| **合計**           | **17**   | **13** | **0**  | **4** |
 
-進捗率: **64.7%** (11/17)
+進捗率: **76.5%** (13/17)
 
 ---
 
@@ -142,16 +142,16 @@
 
 ### Phase 5: レンダラー実装
 
-#### Renderer-01: SVGレンダラー実装
-- **ステータス**: `todo`
+#### ✅ Renderer-01: SVGレンダラー実装
+- **ステータス**: `completed` (2025-11-06)
 - **優先度**: `high`
 - **タグ**: `renderer`, `svg`
 - **依存**: `task-layout-04-adapter-factory`, `task-ast-01-type-definitions`
 - **概要**: レイアウト済みグラフデータからSVG文字列を生成するSVGレンダラーを実装
 - **ファイル**: `task-renderer-01-svg-renderer.md`
 
-#### Renderer-02: 形状レンダラー実装
-- **ステータス**: `todo`
+#### ✅ Renderer-02: 形状レンダラー実装
+- **ステータス**: `completed` (2025-11-06)
 - **優先度**: `high`
 - **タグ**: `renderer`, `shapes`
 - **依存**: `task-renderer-01-svg-renderer`, `task-ast-01-type-definitions`
@@ -229,7 +229,7 @@ Setup-01 (完了)
 
 ### Step 5: レンダラー実装
 1. ✅ Renderer-01: SVGレンダラー実装
-2. Renderer-02: 形状レンダラー実装（Renderer-03, Renderer-04と並行可能）
+2. ✅ Renderer-02: 形状レンダラー実装（Renderer-03, Renderer-04と並行可能）
 3. Renderer-03: スタイル適用実装（Renderer-02, Renderer-04と並行可能）
 4. Renderer-04: ラベルレンダラー実装（Renderer-02, Renderer-03と並行可能）
 

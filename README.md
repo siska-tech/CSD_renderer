@@ -293,6 +293,15 @@ src/
   - ラベルの基本的なレンダリング（テキストラベルのみ、Markdownラベルは後続タスクで実装）
   - SVGレンダラーのユニットテスト（TC-REN-001, TC-REN-002, TC-REN-003, TC-REN-004, TC-REN-005）
 
+- ✅ **形状レンダラー実装** (2025-11-06)
+  - ノードの`shape`プロパティに基づいて適切なSVG要素を生成する形状レンダラーの実装
+  - サポート形状: rectangle, circle, ellipse, cylinder, person
+  - 各形状に対応するレンダラークラス（RectangleRenderer, CircleRenderer, EllipseRenderer, CylinderRenderer, PersonRenderer）の実装
+  - 形状レンダラーファクトリー（ShapeRendererFactory）による形状の動的選択
+  - カスタム形状レンダラーの登録機能
+  - SVGレンダラーへの統合
+  - 形状レンダラーのユニットテスト（TC-REN-013, TC-REN-014, TC-REN-015, TC-REN-016, TC-REN-017, TC-REN-018）
+
 詳細な進捗は [開発ログ](./docs/devlog/) を参照してください。
 
 ## ライセンス

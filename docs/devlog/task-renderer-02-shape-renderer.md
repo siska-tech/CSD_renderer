@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [renderer, shapes]
 depends_on: [task-renderer-01-svg-renderer, task-ast-01-type-definitions]
 ---
@@ -138,7 +138,7 @@ export class ShapeRendererFactory {
 - TC-REN-018: 形状が指定されていない場合、デフォルト形状が使用されること
 
 ## 完了条件
-- [ ] すべての形状レンダラーが実装されている
-- [ ] 形状レンダラーファクトリーが実装されている
-- [ ] SVGレンダラーに統合されている
-- [ ] ユニットテストが実装されている
+- [x] すべての形状レンダラーが実装されている
+- [x] 形状レンダラーファクトリーが実装されている
+- [x] SVGレンダラーに統合されている
+- [x] ユニットテストが実装されている
