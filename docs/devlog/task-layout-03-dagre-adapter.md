@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [layout, dagre]
 depends_on: [task-layout-01-adapter-interface, task-ast-01-type-definitions, task-errors-01-error-classes]
 ---
@@ -213,8 +213,8 @@ export class DagreAdapter implements ILayoutAdapter {
 - TC-LAY-010: レイアウト計算が実行され、座標情報が取得できること
 
 ## 完了条件
-- [ ] Dagreアダプタが実装されている
-- [ ] ASTからDagre形式への変換が実装されている
-- [ ] Dagre形式からLayoutedGraphへの変換が実装されている
-- [ ] レイアウトオプションの適用が実装されている
-- [ ] ユニットテストが実装されている
+- [x] Dagreアダプタが実装されている
+- [x] ASTからDagre形式への変換が実装されている
+- [x] Dagre形式からLayoutedGraphへの変換が実装されている
+- [x] レイアウトオプションの適用が実装されている
+- [x] ユニットテストが実装されている
