@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-07
+end_date: 2025-11-07
 tags: [renderer, labels]
 depends_on: [task-renderer-01-svg-renderer, task-ast-01-type-definitions]
 ---

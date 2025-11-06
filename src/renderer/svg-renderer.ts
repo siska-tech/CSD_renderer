@@ -7,6 +7,7 @@
 import { LayoutedGraph, LayoutedNode, LayoutedEdge, Classes } from '../ast/types';
 import { ShapeRendererFactory } from './shape-renderer';
 import { applyClassAttribute, mergeStyles } from './style-applier';
+import { renderNodeLabel, renderEdgeLabel } from './label-renderer';
 
 /**
  * レイアウト済みグラフからSVG文字列を生成する
@@ -83,14 +84,10 @@ function renderNode(layoutedNode: LayoutedNode, classes?: Classes): string {
   parts.push(`<g${classAttrStr}${styleAttrStr}>`);
   parts.push(shapeElement);
 
-  // ラベルのレンダリング（詳細は後続タスクで実装）
-  if (node.label) {
-    const labelText = typeof node.label === 'string' ? node.label : node.label.content;
-    const textX = x + width / 2;
-    const textY = y + height / 2;
-    parts.push(
-      `<text x="${textX}" y="${textY}" text-anchor="middle" dominant-baseline="middle">${escapeXml(labelText)}</text>`
-    );
+  // ラベルのレンダリング
+  const labelElement = renderNodeLabel(layoutedNode);
+  if (labelElement) {
+    parts.push(labelElement);
   }
 
   parts.push('</g>');
@@ -158,31 +155,11 @@ function renderEdge(
     parts.push(`<path d="${pathData}"${classAttrStr}${styleAttrStr} />`);
   }
 
-  // ラベルのレンダリング（詳細は後続タスクで実装）
-  if (edge.label && pathData && edgePoints.length > 0) {
-    const labelText = typeof edge.label === 'string' ? edge.label : edge.label.content;
-    // エッジの中点にラベルを配置
-    const midIndex = Math.floor(edgePoints.length / 2);
-    const midPoint = edgePoints[midIndex];
-    parts.push(
-      `<text x="${midPoint.x}" y="${midPoint.y}" text-anchor="middle" dominant-baseline="middle">${escapeXml(labelText)}</text>`
-    );
+  // ラベルのレンダリング
+  const labelElement = renderEdgeLabel(layoutedEdge, nodeMap);
+  if (labelElement) {
+    parts.push(labelElement);
   }
 
   return parts.join('\n');
-}
-
-/**
- * XML特殊文字をエスケープする
- *
- * @param text - エスケープするテキスト
- * @returns エスケープされたテキスト
- */
-function escapeXml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
 }
