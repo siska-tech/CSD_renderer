@@ -94,7 +94,7 @@
 - **概要**: CSDの`config`ブロックと`classes`ブロック、およびインライン`style`ブロックを解析
 - **ファイル**: `task-parser-05-config-style-parser.md`
 
-#### Parser-06: メインパーサー統合
+#### ✅ Parser-06: メインパーサー統合
 - **ステータス**: `completed` (2025-11-06)
 - **優先度**: `high`
 - **タグ**: `parser`, `integration`
@@ -106,8 +106,8 @@
 
 ### Phase 4: レイアウト実装
 
-#### Layout-01: レイアウトアダプタインターフェース
-- **ステータス**: `todo`
+#### ✅ Layout-01: レイアウトアダプタインターフェース
+- **ステータス**: `completed` (2025-11-06)
 - **優先度**: `high`
 - **タグ**: `layout`, `adapter`
 - **依存**: `task-ast-01-type-definitions`, `task-errors-01-error-classes`

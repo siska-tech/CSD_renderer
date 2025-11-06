@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [layout, adapter]
 depends_on: [task-ast-01-type-definitions, task-errors-01-error-classes]
 ---
@@ -50,6 +50,6 @@ export interface ILayoutAdapter {
 - 実装仕様書 セクション5.2.1（アダプタインターフェース）、セクション8.1（レイアウトエンジンの追加）
 
 ## 完了条件
-- [ ] アダプタインターフェースが定義されている
-- [ ] インターフェースが適切にエクスポートされている
-- [ ] インターフェースのドキュメントが整備されている
+- [x] アダプタインターフェースが定義されている
+- [x] インターフェースが適切にエクスポートされている
+- [x] インターフェースのドキュメントが整備されている

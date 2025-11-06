@@ -4,7 +4,4 @@
  * ASTをレイアウトエンジンの入力形式に変換し、レイアウト計算を実行します。
  */
 
-// TODO: 実装後にエクスポートを追加
-
-// モジュールとして認識されるための空エクスポート
-export {};
+export type { ILayoutAdapter } from './adapter-interface';
