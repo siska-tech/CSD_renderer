@@ -5,3 +5,4 @@
  */
 
 export type { ILayoutAdapter } from './adapter-interface';
+export { ElkAdapter } from './elk-adapter';

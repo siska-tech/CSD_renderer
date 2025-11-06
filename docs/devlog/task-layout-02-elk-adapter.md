@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [layout, elk]
 depends_on: [task-layout-01-adapter-interface, task-ast-01-type-definitions, task-errors-01-error-classes]
 ---
@@ -202,8 +202,8 @@ export class ElkAdapter implements ILayoutAdapter {
 - TC-LAY-006: `config.layout_options`がELKオプションに適用されること
 
 ## 完了条件
-- [ ] ELKアダプタが実装されている
-- [ ] ASTからELK形式への変換が実装されている
-- [ ] ELK形式からLayoutedGraphへの変換が実装されている
-- [ ] レイアウトオプションの適用が実装されている
-- [ ] ユニットテストが実装されている
+- [x] ELKアダプタが実装されている
+- [x] ASTからELK形式への変換が実装されている
+- [x] ELK形式からLayoutedGraphへの変換が実装されている
+- [x] レイアウトオプションの適用が実装されている
+- [x] ユニットテストが実装されている
