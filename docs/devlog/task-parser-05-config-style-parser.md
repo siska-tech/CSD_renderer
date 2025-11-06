@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [parser, config, style]
 depends_on: [task-parser-01-yaml-parser, task-ast-01-type-definitions, task-errors-01-error-classes]
 ---
@@ -98,8 +98,8 @@ function parseClasses(classesData: any): Classes | undefined {
 - TC-PAR-032: CSSプロパティが正しく保持されること
 
 ## 完了条件
-- [ ] 設定解析が実装されている
-- [ ] スタイル解析が実装されている
-- [ ] クラス定義解析が実装されている
-- [ ] インラインスタイル解析が実装されている
-- [ ] ユニットテストが実装されている
+- [x] 設定解析が実装されている
+- [x] スタイル解析が実装されている
+- [x] クラス定義解析が実装されている
+- [x] インラインスタイル解析が実装されている
+- [x] ユニットテストが実装されている
