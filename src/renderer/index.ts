@@ -4,7 +4,4 @@
  * レイアウト済みグラフデータからSVG/PNGを生成します。
  */
 
-// TODO: 実装後にエクスポートを追加
-
-// モジュールとして認識されるための空エクスポート
-export {};
+export { renderSVG } from './svg-renderer';

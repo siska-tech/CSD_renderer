@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [renderer, svg]
 depends_on: [task-layout-04-adapter-factory, task-ast-01-type-definitions]
 ---
@@ -84,7 +84,7 @@ function renderEdge(edge: LayoutedEdge): string {
 - TC-REN-003: SVGに`width`と`height`属性が含まれること
 
 ## 完了条件
-- [ ] SVGレンダラーの基本構造が実装されている
-- [ ] W3C標準に準拠したSVGが生成される
-- [ ] ノードとエッジの基本的なレンダリングが実装されている
-- [ ] ユニットテストが実装されている
+- [x] SVGレンダラーの基本構造が実装されている
+- [x] W3C標準に準拠したSVGが生成される
+- [x] ノードとエッジの基本的なレンダリングが実装されている
+- [x] ユニットテストが実装されている
