@@ -95,7 +95,7 @@
 - **ファイル**: `task-parser-05-config-style-parser.md`
 
 #### Parser-06: メインパーサー統合
-- **ステータス**: `todo`
+- **ステータス**: `completed` (2025-11-06)
 - **優先度**: `high`
 - **タグ**: `parser`, `integration`
 - **依存**: `task-parser-01-yaml-parser`, `task-parser-02-schema-validator`, `task-parser-03-node-parser`, `task-parser-04-edge-parser`, `task-parser-05-config-style-parser`, `task-ast-01-type-definitions`, `task-errors-01-error-classes`

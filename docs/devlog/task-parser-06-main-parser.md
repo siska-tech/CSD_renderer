@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-06
+end_date: 2025-11-06
 tags: [parser, integration]
 depends_on: [task-parser-01-yaml-parser, task-parser-02-schema-validator, task-parser-03-node-parser, task-parser-04-edge-parser, task-parser-05-config-style-parser, task-ast-01-type-definitions, task-errors-01-error-classes]
 ---
@@ -86,8 +86,8 @@ export { parseClasses, parseStyle } from './style-parser';
 - すべてのパーサー機能テストケース
 
 ## 完了条件
-- [ ] メインパーサーが実装されている
-- [ ] すべてのパーサーモジュールが統合されている
-- [ ] `parse`関数がPublic APIとしてエクスポートされている
-- [ ] エンドツーエンドの統合テストが実装されている
-- [ ] すべてのパーサー機能要件が満たされている
+- [x] メインパーサーが実装されている
+- [x] すべてのパーサーモジュールが統合されている
+- [x] `parse`関数がPublic APIとしてエクスポートされている
+- [x] エンドツーエンドの統合テストが実装されている
+- [x] すべてのパーサー機能要件が満たされている
