@@ -23,3 +23,8 @@ export {
 } from './style-applier';
 export { renderLabel, renderNodeLabel, renderEdgeLabel } from './label-renderer';
 export { convertMarkdownToHTML } from './markdown-renderer';
+export {
+  convertSVGToPNG,
+  isPNGConversionAvailable,
+  type PNGConversionOptions,
+} from './png-converter';

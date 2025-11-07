@@ -23,7 +23,15 @@ export function parseYAML(csdString: string): any {
   } catch (error) {
     // js-yamlのエラーオブジェクトから位置情報を抽出
     const position: SourcePosition | undefined =
-      error && typeof error === 'object' && 'mark' in error && error.mark
+      error &&
+      typeof error === 'object' &&
+      'mark' in error &&
+      error.mark &&
+      typeof error.mark === 'object' &&
+      'line' in error.mark &&
+      'column' in error.mark &&
+      typeof error.mark.line === 'number' &&
+      typeof error.mark.column === 'number'
         ? {
             line: error.mark.line + 1, // js-yamlは0ベース、SourcePositionは1ベース
             column: error.mark.column + 1,
@@ -39,3 +47,7 @@ export function parseYAML(csdString: string): any {
     );
   }
 }
+
+
+
+

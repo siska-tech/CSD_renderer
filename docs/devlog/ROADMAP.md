@@ -9,12 +9,15 @@
 | セットアップ       | 1        | 1     | 0      | 0      |
 | AST型定義          | 1        | 1     | 0      | 0      |
 | エラーハンドリング | 1        | 1     | 0      | 0      |
-| パーサー           | 6        | 5     | 0      | 1      |
-| レイアウト         | 4        | 3     | 0      | 1      |
-| レンダラー         | 4        | 2     | 0      | 2      |
-| **合計**           | **17**   | **13** | **0**  | **4** |
+| パーサー           | 6        | 6     | 0      | 0      |
+| レイアウト         | 4        | 4     | 0      | 0      |
+| レンダラー         | 5        | 5     | 0      | 0      |
+| Public API         | 1        | 0     | 0      | 1      |
+| CLI                | 1        | 0     | 0      | 1      |
+| テスト             | 1        | 0     | 0      | 1      |
+| **合計**           | **21**   | **18** | **0**  | **3** |
 
-進捗率: **76.5%** (13/17)
+進捗率: **85.7%** (18/21) - コア機能完了、統合機能実装中
 
 ---
 
@@ -158,21 +161,57 @@
 - **概要**: ノードの`shape`プロパティに基づいて、適切なSVG要素を生成する形状レンダラーを実装
 - **ファイル**: `task-renderer-02-shape-renderer.md`
 
-#### Renderer-03: スタイル適用実装
-- **ステータス**: `completed` ✅
+#### ✅ Renderer-03: スタイル適用実装
+- **ステータス**: `completed` (2025-11-07)
 - **優先度**: `high`
 - **タグ**: `renderer`, `style`
 - **依存**: `task-renderer-01-svg-renderer`, `task-ast-01-type-definitions`
 - **概要**: CSDの`classes`で定義されたクラススタイルと、インライン`style`ブロックをSVG要素に適用
 - **ファイル**: `task-renderer-03-style-applier.md`
 
-#### Renderer-04: ラベルレンダラー実装
-- **ステータス**: `todo`
+#### ✅ Renderer-04: ラベルレンダラー実装
+- **ステータス**: `completed` (2025-11-07)
 - **優先度**: `high`
 - **タグ**: `renderer`, `labels`
 - **依存**: `task-renderer-01-svg-renderer`, `task-ast-01-type-definitions`
 - **概要**: ノードとエッジのラベルをSVG要素としてレンダリング（通常の文字列ラベルとMarkdownラベルに対応）
 - **ファイル**: `task-renderer-04-label-renderer.md`
+
+#### ✅ Renderer-05: PNG変換実装
+- **ステータス**: `completed` (2025-11-07)
+- **優先度**: `high`
+- **タグ**: `renderer`, `png`
+- **依存**: `task-renderer-01-svg-renderer`
+- **概要**: 生成されたSVG文字列をPNG形式のバイナリバッファに変換する機能を実装
+- **ファイル**: `task-renderer-05-png-converter.md`
+
+---
+
+### Phase 6: 統合・完成
+
+#### API-01: Public API実装
+- **ステータス**: `todo`
+- **優先度**: `high`
+- **タグ**: `api`, `integration`
+- **依存**: `task-renderer-04-label-renderer`, `task-renderer-05-png-converter`, `task-layout-04-adapter-factory`
+- **概要**: CSD文字列を入力としてSVGまたはPNGを生成するPublic APIを実装（`render`関数と`renderToPNG`関数）
+- **ファイル**: `task-api-01-public-api.md`
+
+#### CLI-01: CLI実装
+- **ステータス**: `todo`
+- **優先度**: `high`
+- **タグ**: `cli`, `integration`
+- **依存**: `task-api-01-public-api`
+- **概要**: CSDレンダラー・ライブラリのコマンドライン・インターフェース（CLI）を実装
+- **ファイル**: `task-cli-01-cli-implementation.md`
+
+#### Test-01: エンドツーエンドテスト実装
+- **ステータス**: `todo`
+- **優先度**: `medium`
+- **タグ**: `test`, `integration`
+- **依存**: `task-api-01-public-api`, `task-cli-01-cli-implementation`
+- **概要**: CSDレンダラー・ライブラリ全体のエンドツーエンドテストを実装
+- **ファイル**: `task-test-01-end-to-end-tests.md`
 
 ---
 
@@ -199,7 +238,11 @@ Setup-01 (完了)
   │                   └─ Renderer-01
   │                       ├─ Renderer-02
   │                       ├─ Renderer-03
-  │                       └─ Renderer-04
+  │                       ├─ Renderer-04
+  │                       └─ Renderer-05
+  │                           └─ API-01
+  │                               ├─ CLI-01
+  │                               └─ Test-01
 ```
 
 ---
@@ -227,11 +270,17 @@ Setup-01 (完了)
 3. ✅ Layout-03: Dagreアダプタ実装（Layout-02と並行可能）
 4. ✅ Layout-04: アダプタファクトリー実装
 
-### Step 5: レンダラー実装
+### Step 5: レンダラー実装（完了 ✅）
 1. ✅ Renderer-01: SVGレンダラー実装
-2. ✅ Renderer-02: 形状レンダラー実装（Renderer-03, Renderer-04と並行可能）
-3. ✅ Renderer-03: スタイル適用実装（Renderer-02, Renderer-04と並行可能）
-4. ✅ Renderer-04: ラベルレンダラー実装（Renderer-02, Renderer-03と並行可能）
+2. ✅ Renderer-02: 形状レンダラー実装（Renderer-03, Renderer-04, Renderer-05と並行可能）
+3. ✅ Renderer-03: スタイル適用実装（Renderer-02, Renderer-04, Renderer-05と並行可能）
+4. ✅ Renderer-04: ラベルレンダラー実装（Renderer-02, Renderer-03, Renderer-05と並行可能）
+5. ✅ Renderer-05: PNG変換実装（Renderer-02, Renderer-03, Renderer-04と並行可能）
+
+### Step 6: 統合・完成
+1. API-01: Public API実装
+2. CLI-01: CLI実装（API-01の後に実装）
+3. Test-01: エンドツーエンドテスト実装（API-01, CLI-01の後に実装）
 
 ---
 
@@ -241,30 +290,36 @@ Setup-01 (完了)
 - ✅ プロジェクト初期化
 - 目標: 開発環境のセットアップ完了
 
-### Milestone 2: パーサー完成
+### Milestone 2: パーサー完成（完了 ✅）
 - ✅ AST型定義
 - ✅ エラーハンドリング
 - ✅ YAMLパーサー統合
 - ✅ スキーマ検証
 - ✅ ノード解析
-- 残りのパーサーモジュール（エッジ解析、設定・スタイル解析、メインパーサー統合）
-- 目標: CSD文字列からASTへの変換が可能
+- ✅ エッジ解析
+- ✅ 設定・スタイル解析
+- ✅ メインパーサー統合
+- 目標: CSD文字列からASTへの変換が可能 ✅
 
-### Milestone 3: レイアウト完成
-- レイアウトアダプタインターフェース
-- ELK/Dagreアダプタ
-- アダプタファクトリー
-- 目標: ASTからレイアウト済みグラフへの変換が可能
+### Milestone 3: レイアウト完成（完了 ✅）
+- ✅ レイアウトアダプタインターフェース
+- ✅ ELKアダプタ
+- ✅ Dagreアダプタ
+- ✅ アダプタファクトリー
+- 目標: ASTからレイアウト済みグラフへの変換が可能 ✅
 
-### Milestone 4: レンダラー完成
-- SVGレンダラー
-- 形状・スタイル・ラベルレンダラー
-- 目標: レイアウト済みグラフからSVGへの変換が可能
+### Milestone 4: レンダラー完成（完了 ✅）
+- ✅ SVGレンダラー
+- ✅ 形状レンダラー
+- ✅ スタイル適用実装
+- ✅ ラベルレンダラー
+- ✅ PNG変換実装
+- 目標: レイアウト済みグラフからSVG/PNGへの変換が可能 ✅
 
 ### Milestone 5: 統合完成
-- Public APIの実装
-- CLIの実装
-- エンドツーエンドテスト
+- API-01: Public APIの実装
+- CLI-01: CLIの実装
+- Test-01: エンドツーエンドテスト
 - 目標: 完全なCSDレンダラー・ライブラリの完成
 
 ---
@@ -278,5 +333,5 @@ Setup-01 (完了)
 
 ---
 
-最終更新: 2025-11-06
+最終更新: 2025-11-07
 
