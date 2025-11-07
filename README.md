@@ -102,9 +102,9 @@ csd-render input.csd --layout-engine dagre -o output.svg
 
 ### Public API
 
-- `render(csdString, options?)`: CSD文字列からSVGを生成（未実装）
-- `renderToPNG(csdString, options?)`: CSD文字列からPNGを生成（未実装）
-- `parse(csdString)`: CSD文字列を解析してオブジェクトを返す（実装済み）
+- `render(csdString, options?)`: CSD文字列からSVGを生成
+- `renderToPNG(csdString, options?)`: CSD文字列からPNGを生成
+- `parse(csdString)`: CSD文字列を解析してASTを返す
 
 ### CLI
 
@@ -320,6 +320,21 @@ src/
   - XML特殊文字のエスケープ処理
   - SVGレンダラーへの統合
   - ラベルレンダラーのユニットテスト（TC-REN-019, TC-REN-020, TC-REN-021, TC-REN-022, TC-REN-023, TC-REN-024, TC-REN-025, TC-REN-026）
+
+- ✅ **PNG変換実装** (2025-11-07)
+  - SVG文字列をPNG形式のバイナリバッファに変換する機能の実装
+  - sharpライブラリを使用したPNG変換
+  - 幅・高さ・スケール・背景色のオプション対応
+  - sharpライブラリ未インストール時の適切なエラーメッセージ
+  - PNG変換のユニットテスト（TC-REN-027, TC-REN-028, TC-REN-029, TC-REN-030, TC-REN-031, TC-REN-032）
+
+- ✅ **Public API実装** (2025-11-07)
+  - CSD文字列を入力としてSVGまたはPNGを生成する`render`関数と`renderToPNG`関数の実装
+  - レイアウトエンジンの選択（elk/dagre）とレイアウトオプションのマージ
+  - 包括的なエラーハンドリング（CSDRenderError、CSDLayoutError）
+  - PNG変換オプション（幅・高さ・スケール・背景色）
+  - Public APIのエクスポート（src/api/index.ts）
+  - Public APIのユニットテスト（TC-API-001 ～ TC-API-009）
 
 詳細な進捗は [開発ログ](./docs/devlog/) を参照してください。
 

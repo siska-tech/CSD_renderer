@@ -3,7 +3,11 @@
  */
 
 import { describe, it, expect, beforeAll } from 'vitest';
-import { convertSVGToPNG, isPNGConversionAvailable, type PNGConversionOptions } from './png-converter';
+import {
+  convertSVGToPNG,
+  isPNGConversionAvailable,
+  type PNGConversionOptions,
+} from './png-converter';
 
 // テスト用の簡単なSVG文字列
 const simpleSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
@@ -132,7 +136,9 @@ describe('PNG Converter', () => {
 
     // エラーハンドリング: 空のSVG文字列
     testOrSkip('should handle empty SVG string', async () => {
-      await expect(convertSVGToPNG('')).rejects.toThrow('PNG conversion failed: SVG input is empty.');
+      await expect(convertSVGToPNG('')).rejects.toThrow(
+        'PNG conversion failed: SVG input is empty.'
+      );
     });
 
     testOrSkip('should validate non-positive width and height', async () => {
@@ -158,4 +164,3 @@ describe('PNG Converter', () => {
     });
   });
 });
-

@@ -12,12 +12,12 @@
 | パーサー           | 6        | 6     | 0      | 0      |
 | レイアウト         | 4        | 4     | 0      | 0      |
 | レンダラー         | 5        | 5     | 0      | 0      |
-| Public API         | 1        | 0     | 0      | 1      |
+| Public API         | 1        | 1     | 0      | 0      |
 | CLI                | 1        | 0     | 0      | 1      |
 | テスト             | 1        | 0     | 0      | 1      |
-| **合計**           | **21**   | **18** | **0**  | **3** |
+| **合計**           | **21**   | **19** | **0**  | **2** |
 
-進捗率: **85.7%** (18/21) - コア機能完了、統合機能実装中
+進捗率: **90.5%** (19/21) - コア機能完了、統合機能実装中
 
 ---
 
@@ -189,8 +189,8 @@
 
 ### Phase 6: 統合・完成
 
-#### API-01: Public API実装
-- **ステータス**: `todo`
+#### ✅ API-01: Public API実装
+- **ステータス**: `completed` (2025-11-07)
 - **優先度**: `high`
 - **タグ**: `api`, `integration`
 - **依存**: `task-renderer-04-label-renderer`, `task-renderer-05-png-converter`, `task-layout-04-adapter-factory`
@@ -278,7 +278,7 @@ Setup-01 (完了)
 5. ✅ Renderer-05: PNG変換実装（Renderer-02, Renderer-03, Renderer-04と並行可能）
 
 ### Step 6: 統合・完成
-1. API-01: Public API実装
+1. ✅ API-01: Public API実装
 2. CLI-01: CLI実装（API-01の後に実装）
 3. Test-01: エンドツーエンドテスト実装（API-01, CLI-01の後に実装）
 
@@ -317,7 +317,7 @@ Setup-01 (完了)
 - 目標: レイアウト済みグラフからSVG/PNGへの変換が可能 ✅
 
 ### Milestone 5: 統合完成
-- API-01: Public APIの実装
+- ✅ API-01: Public APIの実装
 - CLI-01: CLIの実装
 - Test-01: エンドツーエンドテスト
 - 目標: 完全なCSDレンダラー・ライブラリの完成

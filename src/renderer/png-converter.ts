@@ -112,4 +112,3 @@ export function isPNGConversionAvailable(): boolean {
     return false;
   }
 }
-
