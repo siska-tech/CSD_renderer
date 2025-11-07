@@ -352,6 +352,11 @@ src/
   - ビルド済みCLIを用いた統合テスト（`src/cli/cli.test.ts`）を実装し、SVG出力およびPNG出力の成功・失敗ハンドリングを確認
   - Windows環境でもCLIが直接実行可能となるよう`src/cli/index.ts`のエントリーポイント判定を改善
 
+- ✅ **CSDサンプルベンチマーク整備** (2025-11-07)
+  - `examples/01-basic-flowchart.csd` 〜 `examples/08-cloud-architecture.csd` を追加し、D2/Mermaidベンチマークと対応付け
+  - 形状・スタイル・Markdownラベル・シーケンス・ER・クラウド構成など多様な表現をCSDで再現
+  - サンプル資産の整備状況をREADMEおよび開発ログに反映
+
 詳細な進捗は [開発ログ](./docs/devlog/) を参照してください。
 
 ## ライセンス
