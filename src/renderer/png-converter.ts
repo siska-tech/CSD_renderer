@@ -80,7 +80,15 @@ export async function convertSVGToPNG(
       pipeline = pipeline.ensureAlpha().flatten({ background: options.backgroundColor });
     }
 
-    const pngBuffer = await pipeline.png().toBuffer();
+    let pngBuffer = await pipeline.png().toBuffer();
+
+    if (options?.backgroundColor) {
+      const outputMetadata = await sharp(pngBuffer).metadata();
+
+      if (outputMetadata.hasAlpha) {
+        pngBuffer = await sharp(pngBuffer).removeAlpha().png().toBuffer();
+      }
+    }
 
     return pngBuffer;
   } catch (error) {
