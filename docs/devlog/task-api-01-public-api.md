@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-07
+end_date: 2025-11-07
 tags: [api, integration]
 depends_on: [task-renderer-04-label-renderer, task-renderer-05-png-converter, task-layout-04-adapter-factory]
 ---
@@ -130,9 +130,9 @@ export * from './renderer';
 - TC-API-009: PNG変換ライブラリが利用できない場合、適切なエラーが発生すること
 
 ## 完了条件
-- [ ] `render`関数が実装されている
-- [ ] `renderToPNG`関数が実装されている（PNG変換は後続タスクでも可）
-- [ ] Public APIがエクスポートされている
-- [ ] ユニットテストが実装されている
-- [ ] エラーハンドリングが適切に実装されている
+- [x] `render`関数が実装されている
+- [x] `renderToPNG`関数が実装されている（PNG変換は後続タスクでも可）
+- [x] Public APIがエクスポートされている
+- [x] ユニットテストが実装されている
+- [x] エラーハンドリングが適切に実装されている
 
