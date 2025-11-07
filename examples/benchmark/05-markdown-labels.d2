@@ -1,0 +1,36 @@
+# Markdown Labels - D2 Benchmark
+# Equivalent to examples/05-markdown-labels.csd
+
+start: {
+  label: |md
+    **Start Process**
+    - Initialize
+    - Check status
+  |
+}
+
+process: {
+  label: |md
+    **Main Process**
+
+    - Step 1
+    - Step 2
+    - *Step 3*
+  |
+}
+
+end: {
+  label: |md
+    **End**
+
+    Results:
+    - ✅ Success
+    - ❌ Error
+  |
+}
+
+start -> process: |md
+  **Go to** Process
+|
+
+process -> end: Complete

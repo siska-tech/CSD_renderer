@@ -1,0 +1,31 @@
+%% ER Diagram - Mermaid Benchmark
+%% Equivalent to examples/07-er-diagram.csd
+
+erDiagram
+    USER {
+        int id PK
+        string username
+        string email
+    }
+    PROFILE {
+        int id PK
+        int user_id FK
+        string bio
+    }
+    POST {
+        int id PK
+        int user_id FK
+        string title
+        text content
+    }
+    COMMENT {
+        int id PK
+        int post_id FK
+        int user_id FK
+        text body
+    }
+
+    USER ||--o{ PROFILE : "has one"
+    USER ||--|{ POST : "has many"
+    USER ||--|{ COMMENT : "creates"
+    POST ||--|{ COMMENT : "has many"

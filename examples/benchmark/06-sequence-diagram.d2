@@ -1,0 +1,23 @@
+# Sequence Diagram - D2 Benchmark
+# Equivalent to examples/06-sequence-diagram.csd
+shape: sequence_diagram
+
+client: {
+  label: Client
+  shape: person
+}
+
+api: {
+  label: API Server
+  shape: rectangle
+}
+
+database: {
+  label: Database
+  shape: cylinder
+}
+
+client -> api: Request
+api -> database: Query
+database -> api: Result
+api -> client: Response

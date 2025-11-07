@@ -1,0 +1,16 @@
+%% Nested Structure - Mermaid Benchmark
+%% Equivalent to examples/03-nested-structure.csd
+
+flowchart TD
+    subgraph container["Container Node"]
+        inner1[Inner Node 1]
+        inner2[Inner Node 2]
+        subgraph nested_container["Nested Container"]
+            deep1[Deep Node 1]
+            deep2[Deep Node 2]
+        end
+    end
+    external[External Node]
+    
+    container --> external
+    inner1 --> inner2

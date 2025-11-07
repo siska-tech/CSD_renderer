@@ -1,0 +1,18 @@
+%% Cloud Architecture - Mermaid Benchmark
+%% Equivalent to examples/08-cloud-architecture.csd
+
+flowchart TD
+    user((Users))
+    lb[Load Balancer]
+    ws1[Web Server 1]
+    ws2[Web Server 2]
+    db[(Database Cluster)]
+    cache([Cache])
+    
+    user --> lb
+    lb --> ws1
+    lb --> ws2
+    ws1 --> db
+    ws2 --> db
+    ws1 --> cache
+    ws2 --> cache

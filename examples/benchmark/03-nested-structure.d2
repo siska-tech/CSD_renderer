@@ -1,0 +1,34 @@
+# Nested Structure - D2 Benchmark
+# Equivalent to examples/03-nested-structure.csd
+
+container: {
+  label: Container Node
+  shape: rectangle
+  
+  inner1: {
+    label: Inner Node 1
+  }
+  
+  inner2: {
+    label: Inner Node 2
+  }
+  
+  nested_container: {
+    label: Nested Container
+    
+    deep1: {
+      label: Deep Node 1
+    }
+    
+    deep2: {
+      label: Deep Node 2
+    }
+  }
+}
+
+external: {
+  label: External Node
+}
+
+container -> external
+container.inner1 -> container.inner2

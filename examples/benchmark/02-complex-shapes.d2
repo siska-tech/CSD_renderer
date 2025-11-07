@@ -1,0 +1,39 @@
+# Complex Shapes - D2 Benchmark
+# Equivalent to examples/02-complex-shapes.csd
+
+person: {
+  shape: person
+  label: User
+}
+
+circle: {
+  shape: circle
+  label: Circle Node
+}
+
+cylinder: {
+  shape: cylinder
+  label: Database
+}
+
+hexagon: {
+  shape: hexagon
+  label: Process
+}
+
+parallelogram: {
+  shape: parallelogram
+  label: Input/Output
+}
+
+rounded: {
+  shape: rectangle
+  style.border-radius: 999
+  label: Rounded Rectangle
+}
+
+person -> circle
+circle -> cylinder
+cylinder -> hexagon
+hexagon -> parallelogram
+parallelogram -> rounded

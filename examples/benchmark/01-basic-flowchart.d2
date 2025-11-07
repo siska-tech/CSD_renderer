@@ -1,0 +1,31 @@
+# Basic Flowchart - D2 Benchmark
+# Equivalent to examples/01-basic-flowchart.csd
+
+start: {
+  shape: rectangle
+  label: Start
+}
+
+process1: {
+  label: Process 1
+}
+
+decision: {
+  shape: diamond
+  label: Decision
+}
+
+process2: {
+  label: Process 2
+}
+
+end: {
+  shape: rectangle
+  label: End
+}
+
+start -> process1
+process1 -> decision
+decision -> process2: Yes
+decision -> end: No
+process2 -> end

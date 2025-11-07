@@ -1,0 +1,41 @@
+# Cloud Architecture - D2 Benchmark
+# Equivalent to examples/08-cloud-architecture.csd
+
+user: {
+  label: Users
+  shape: person
+}
+
+load_balancer: {
+  label: Load Balancer
+  shape: hexagon
+}
+
+web_server1: {
+  label: Web Server 1
+  shape: rectangle
+}
+
+web_server2: {
+  label: Web Server 2
+  shape: rectangle
+}
+
+database: {
+  label: Database Cluster
+  shape: cylinder
+}
+
+cache: {
+  label: Cache
+  shape: rectangle
+  style.border-radius: 999
+}
+
+user -> load_balancer
+load_balancer -> web_server1
+load_balancer -> web_server2
+web_server1 -> database
+web_server2 -> database
+web_server1 -> cache
+web_server2 -> cache

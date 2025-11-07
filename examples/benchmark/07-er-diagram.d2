@@ -1,0 +1,47 @@
+# ER Diagram - D2 Benchmark
+# Equivalent to examples/07-er-diagram.csd
+
+blog_db: {
+  # 全体を囲むコンテナ
+  user: {
+    label: User
+    shape: sql_table
+    id: int {constraint: primary_key}
+    username: string
+    email: string
+  }
+
+  profile: {
+    label: Profile
+    shape: sql_table
+    id: int {constraint: primary_key}
+    # "comment" 属性を削除し、正しい構文に戻す
+    user_id: int {constraint: foreign_key}
+    bio: string
+  }
+
+  post: {
+    label: Post
+    shape: sql_table
+    id: int {constraint: primary_key}
+    user_id: int {constraint: foreign_key}
+    title: string
+    content: text
+  }
+
+  comment: {
+    label: Comment
+    shape: sql_table
+    id: int {constraint: primary_key}
+    post_id: int {constraint: foreign_key}
+    user_id: int {constraint: foreign_key}
+    body: text
+  }
+
+  # --- Relationships ---
+  # 外部キーカラムから対応する主キーカラムへ矢印を引く
+  profile.user_id -> user.id: "has one"
+  post.user_id -> user.id: "has many"
+  comment.post_id -> post.id: "has many"
+  comment.user_id -> user.id: "creates"
+}

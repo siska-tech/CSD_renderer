@@ -1,0 +1,19 @@
+%% Styled Diagram - Mermaid Benchmark
+%% Equivalent to examples/04-styled-diagram.csd
+
+flowchart TD
+    critical[Critical Service]
+    normal([Normal Service])
+    custom{{Custom Styled}}
+    
+    critical --> normal
+    normal --> custom
+    
+    classDef critical_service fill:#FF6B6B,stroke:#C92A2A,stroke-width:2px
+    classDef normal_service fill:#4ECDC4,stroke:#2C7873,stroke-width:1px
+    classDef main_connection stroke:#495057,stroke-width:2px
+    
+    class critical critical_service
+    class normal normal_service
+    
+    linkStyle 0 stroke:#495057,stroke-width:2px

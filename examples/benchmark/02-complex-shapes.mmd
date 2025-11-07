@@ -1,0 +1,16 @@
+%% Complex Shapes - Mermaid Benchmark
+%% Equivalent to examples/02-complex-shapes.csd
+
+flowchart TD
+    person((User))
+    circle((Circle Node))
+    cylinder[Database]
+    hexagon{{Process}}
+    parallelogram[/Input\/Output/]
+    rounded([Rounded Rectangle])
+    
+    person --> circle
+    circle --> cylinder
+    cylinder --> hexagon
+    hexagon --> parallelogram
+    parallelogram --> rounded

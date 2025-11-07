@@ -1,0 +1,10 @@
+%% Markdown Labels - Mermaid Benchmark
+%% Equivalent to examples/05-markdown-labels.csd
+
+flowchart TD
+    start["**Start Process**<br/>- Initialize<br/>- Check status"]
+    process["**Main Process**<br/><br/>- Step 1<br/>- Step 2<br/>- *Step 3*"]
+    end["**End**<br/><br/>Results:<br/>- ✅ Success<br/>- ❌ Error"]
+    
+    start -->|**Go to** Process| process
+    process -->|Complete| end

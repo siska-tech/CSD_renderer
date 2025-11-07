@@ -1,0 +1,34 @@
+# Styled Diagram - D2 Benchmark
+# Equivalent to examples/04-styled-diagram.csd
+
+critical: {
+  label: Critical Service
+  shape: rectangle
+  style.fill: "#FF6B6B"
+  style.stroke: "#C92A2A"
+  style.stroke-width: 2
+}
+
+normal: {
+  label: Normal Service
+  shape: rectangle
+  style.border-radius: 999
+  style.fill: "#4ECDC4"
+  style.stroke: "#2C7873"
+  style.stroke-width: 1
+}
+
+custom: {
+  label: Custom Styled
+  shape: diamond
+  style.fill: "#FFD700"
+  style.stroke: "#FF8C00"
+  style.stroke-width: 3
+}
+
+critical -> normal: {
+  style.stroke: "#495057"
+  style.stroke-width: 2
+}
+
+normal -> custom

@@ -1,0 +1,15 @@
+%% Basic Flowchart - Mermaid Benchmark
+%% Equivalent to examples/01-basic-flowchart.csd
+
+flowchart TD
+    start([Start])
+    process1[Process 1]
+    decision{Decision}
+    process2[Process 2]
+    end([End])
+    
+    start --> process1
+    process1 --> decision
+    decision -->|Yes| process2
+    decision -->|No| end
+    process2 --> end
