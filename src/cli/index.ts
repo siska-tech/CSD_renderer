@@ -2,6 +2,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import { render, renderToPNG } from '../api';
 import { CSDError } from '../errors';
@@ -204,15 +205,19 @@ export async function runCLI(rawArgs: string[] = process.argv.slice(2)): Promise
 // Run CLI if executed directly (not imported)
 // Check if the current file is the entry point
 const scriptPath = process.argv[1];
-if (scriptPath && (import.meta.url === `file://${scriptPath}` || import.meta.url.endsWith(scriptPath))) {
-  runCLI().then(
-    (code) => {
-      process.exit(code);
-    },
-    (error) => {
-      handleError(error);
-      process.exit(1);
-    }
-  );
-}
+if (scriptPath) {
+  const resolvedEntryPath = resolve(fileURLToPath(import.meta.url));
+  const resolvedScriptPath = resolve(scriptPath);
 
+  if (resolvedEntryPath === resolvedScriptPath) {
+    runCLI().then(
+      (code) => {
+        process.exit(code);
+      },
+      (error) => {
+        handleError(error);
+        process.exit(1);
+      }
+    );
+  }
+}

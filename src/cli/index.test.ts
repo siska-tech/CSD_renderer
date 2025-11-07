@@ -28,7 +28,9 @@ describe('CLI argument parsing', () => {
   });
 
   it('throws on unknown option', () => {
-    expect(() => parseArgs(['input.csd', '--unknown'])).toThrowError('Unknown option: "--unknown".');
+    expect(() => parseArgs(['input.csd', '--unknown'])).toThrowError(
+      'Unknown option: "--unknown".'
+    );
   });
 });
 
@@ -99,16 +101,12 @@ describe('runCLI', () => {
     const inputPath = join(tempDir, 'input.csd');
     writeFileSync(inputPath, 'diagram: {}');
 
-    mockedRender.mockRejectedValue(
-      new CSDParseError('Syntax error', { line: 3, column: 5 })
-    );
+    mockedRender.mockRejectedValue(new CSDParseError('Syntax error', { line: 3, column: 5 }));
 
     const code = await runCLI([inputPath]);
 
     expect(code).toBe(1);
-    expect(consoleErrorSpy).toHaveBeenCalledWith(
-      expect.stringContaining('line 3, column 5')
-    );
+    expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining('line 3, column 5'));
   });
 
   it('fails for invalid output format', async () => {
@@ -123,4 +121,3 @@ describe('runCLI', () => {
     );
   });
 });
-

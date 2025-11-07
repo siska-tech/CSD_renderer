@@ -346,6 +346,12 @@ src/
   - package.jsonへの`bin`エントリ追加
   - CLIのユニットテスト（TC-CLI-001 ～ TC-CLI-007）
 
+- ✅ **エンドツーエンドテスト実装** (2025-11-07)
+  - Public APIのE2Eテストを`src/e2e/index.test.ts`に追加し、SVGレンダリング・Markdownラベル・スタイル適用・複雑なCSDパターンを検証
+  - `renderToPNG`の動作を確認し、環境によっては依存関係未導入時のエラーも検証
+  - ビルド済みCLIを用いた統合テスト（`src/cli/cli.test.ts`）を実装し、SVG出力およびPNG出力の成功・失敗ハンドリングを確認
+  - Windows環境でもCLIが直接実行可能となるよう`src/cli/index.ts`のエントリーポイント判定を改善
+
 詳細な進捗は [開発ログ](./docs/devlog/) を参照してください。
 
 ## ライセンス

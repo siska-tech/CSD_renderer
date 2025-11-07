@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: medium
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-07
+end_date: 2025-11-07
 tags: [test, integration]
 depends_on: [task-api-01-public-api, task-cli-01-cli-implementation]
 ---
@@ -223,10 +223,10 @@ edges: []
 - E2E-007: CLI経由でPNGファイルが生成されること（実装後）
 
 ## 完了条件
-- [ ] Public APIのエンドツーエンドテストが実装されている
-- [ ] CLIの統合テストが実装されている
-- [ ] 様々なCSDパターンに対するテストが実装されている
-- [ ] すべてのテストがパスする
+- [x] Public APIのエンドツーエンドテストが実装されている
+- [x] CLIの統合テストが実装されている
+- [x] 様々なCSDパターンに対するテストが実装されている
+- [x] すべてのテストがパスする
 
 
 
