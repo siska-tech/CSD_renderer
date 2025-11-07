@@ -1,9 +1,9 @@
 ---
-status: todo
+status: completed
 priority: high
 assignee: Backend
-start_date:
-end_date:
+start_date: 2025-11-07
+end_date: 2025-11-07
 tags: [cli, integration]
 depends_on: [task-api-01-public-api]
 ---
@@ -188,13 +188,42 @@ export { main as runCLI } from './index';
 - TC-CLI-007: `--help`オプションが正しく動作すること
 
 ## 完了条件
-- [ ] CLIが実装されている
-- [ ] 入力ファイルと出力ファイルの指定が可能である
-- [ ] 出力形式の選択が可能である
-- [ ] レイアウトエンジンの選択が可能である
-- [ ] エラーハンドリングが適切に実装されている
-- [ ] ユニットテストが実装されている
-- [ ] package.jsonにbinエントリが追加されている
+- [x] CLIが実装されている
+- [x] 入力ファイルと出力ファイルの指定が可能である
+- [x] 出力形式の選択が可能である
+- [x] レイアウトエンジンの選択が可能である
+- [x] エラーハンドリングが適切に実装されている
+- [x] ユニットテストが実装されている
+- [x] package.jsonにbinエントリが追加されている
+
+## 実装完了メモ
+
+### 実装日: 2025-11-07
+
+実装された機能:
+1. **CLI実装** ([src/cli/index.ts](../../src/cli/index.ts))
+   - コマンドライン引数のパース機能
+   - ヘルプメッセージの表示
+   - エラーハンドリング（CSDエラー、ファイルエラー）
+   - SVG/PNG出力形式のサポート
+   - レイアウトエンジン選択機能
+
+2. **テスト実装** ([src/cli/index.test.ts](../../src/cli/index.test.ts))
+   - 引数パースのテスト
+   - ヘルプ表示のテスト
+   - SVG/PNGレンダリングのテスト
+   - エラーハンドリングのテスト
+   - レイアウトエンジン指定のテスト
+
+3. **package.json更新**
+   - `bin`エントリ追加: `csd-render`コマンド
+   - `files`フィールドにdistディレクトリを追加
+
+### 技術的な変更点
+
+- `require.main === module` を ESM 互換の `import.meta.url` チェックに変更
+- テストで `process.chdir()` を使用せず、絶対パスを使用するように修正（Vitest worker互換性のため）
+- TypeScript型安全性の向上（`process.argv[1]` の undefined チェック）
 
 
 

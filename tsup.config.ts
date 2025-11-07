@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/index.ts'],
+  entry: ['src/index.ts', 'src/cli/index.ts'],
   format: ['cjs', 'esm'],
   dts: true,
   splitting: false,
@@ -11,6 +11,9 @@ export default defineConfig({
   minify: false,
   target: 'es2022',
   outDir: 'dist',
+  shebang: {
+    'src/cli/index.ts': '#!/usr/bin/env node',
+  },
   esbuildOptions(options) {
     options.conditions = ['import', 'require'];
   },
